@@ -85,17 +85,21 @@ let
                 if [ "\$1" = "--uninstall" ]; then
                     shift
                     if [ -z "${uninstallerExecutable}" ]; then
-                        umu-run "${src}" \$@
+                        umu-run "${src}" \$@|| exit 1
+                        exit 0
                     elif ! [ -f  "${prefix}/${uninstallerExecutable}" ]; then
                         echo "Uninstaller not found at '${prefix}/${uninstallerExecutable}'. Are you sure the program is installed?"
+                        exit 1
                     else
-                        umu-run "${prefix}/${uninstallerExecutable}" \$@
+                        umu-run "${prefix}/${uninstallerExecutable}" \$@|| exit 1
+                        exit 0
                     fi
                 fi
 
                 if [ "\$1" = "--install" ] || ! [ -f "${prefix}/${executable}" ]; then
                     shift
-                    umu-run "${src}" \$@
+                    umu-run "${src}" \$@ || exit 1
+                    exit 0
                 fi
 
                 umu-run "${prefix}/${executable}" \$@
