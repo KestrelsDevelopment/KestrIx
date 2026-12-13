@@ -1,6 +1,7 @@
 {
     callPackage,
     fetchFromGitHub,
+    ...
 }:
 
 let

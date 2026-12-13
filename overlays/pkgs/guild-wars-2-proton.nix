@@ -4,8 +4,9 @@
     fetchurl,
     makeWrapper,
     makeDesktopItem,
-    protonup-ng,
     umu-launcher,
+    ge-proton11-17,
+    ...
 }:
 
 let
@@ -20,7 +21,7 @@ let
             srcHash,
             iconUrl,
             iconHash,
-            protonTag ? "GE-Proton11-17",
+            protonPkg ? ge-proton11-17,
             executable,
             uninstallerExecutable ? "",
         }:
@@ -75,17 +76,11 @@ let
 
                 export PATH="${
                     lib.makeBinPath [
-                        protonup-ng
                         umu-launcher
                     ]
                 }:\$PATH"
                 WINEPREFIX="${prefix}"
-                PROTONPATH="\$HOME/.local/share/wine-apps/proton/${protonTag}"
-
-                if ! [ -f "\$PROTONPATH/proton" ]; then
-                    echo "Installing ${protonTag}"
-                    protonup --tag "${protonTag}" --dir "\$HOME/.local/share/wine-apps/proton" --yes
-                fi
+                PROTONPATH="${protonPkg}"
 
                 if [ "\$1" = "--uninstall" ]; then
                     shift
@@ -129,5 +124,5 @@ mkProtonWrappedPackage {
     iconHash = "sha256-yGdzVykPx6U7Hzslb4tC3F8ZbZIOwIx4Ovo97vKt8bI=";
     desktopName = "Guild Wars 2";
     executable = "empty.exe";
-    protonTag = "GE-Proton11-17";
+    protonPkg = ge-proton11-17;
 }

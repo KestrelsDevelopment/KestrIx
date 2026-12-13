@@ -18,7 +18,7 @@ let
         builtins.listToAttrs (
             map (file: {
                 name = removeNixFileExtension file;
-                value = final.callPackage (pkgsDir + "/${file}") { };
+                value = final.callPackage (pkgsDir + "/${file}") (allPackagesOverlay final prev);
             }) nixFiles
         );
 in
