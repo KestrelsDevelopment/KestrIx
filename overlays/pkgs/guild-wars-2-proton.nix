@@ -55,7 +55,7 @@ let
             nativeBuildInputs = [ makeWrapper ];
 
             installPhase = ''
-                mkdir -p "$out/bin" "$out/share/applications" "$out/share/icons/hicolor/256x256/apps"
+                mkdir -p "$out/libexec" "$out/bin" "$out/share/applications" "$out/share/icons/hicolor/256x256/apps"
 
                 cat > "$out/bin/${pname}" <<EOF
                 #!${stdenv.shell}
@@ -86,7 +86,7 @@ let
                 if [ "\$1" = "--uninstall" ]; then
                     shift
                     if [ -z "${uninstallerExecutable}" ]; then
-                        umu-run "${src}" \$@|| exit 1
+                        umu-run "$out/libexec/${pname}-installer.exe" \$@|| exit 1
                         exit 0
                     elif ! [ -f  "${prefix}/${uninstallerExecutable}" ]; then
                         echo "Uninstaller not found at '${prefix}/${uninstallerExecutable}'. Are you sure the program is installed?"
@@ -99,7 +99,7 @@ let
 
                 if [ "\$1" = "--install" ] || ! [ -f "${prefix}/${executable}" ]; then
                     shift
-                    umu-run "${src}" \$@ || exit 1
+                    umu-run "$out/libexec/${pname}-installer.exe" \$@ || exit 1
                     exit 0
                 fi
 
@@ -109,6 +109,7 @@ let
                 chmod +x "$out/bin/${pname}"
 
                 cp ${desktopItem}/share/applications/${pname}.desktop "$out/share/applications/"
+                cp ${src} "$out/libexec/${pname}-installer.exe"
                 install -m644 ${icon} "$out/share/icons/hicolor/256x256/apps/${pname}.png"
             '';
 
