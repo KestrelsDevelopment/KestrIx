@@ -79,8 +79,9 @@ let
                         umu-launcher
                     ]
                 }:\$PATH"
-                WINEPREFIX="${prefix}"
-                PROTONPATH="${protonPkg}"
+                export WINEPREFIX="${prefix}"
+                export PROTONPATH="${protonPkg}"
+                export GAMEID=0
 
                 if [ "\$1" = "--uninstall" ]; then
                     shift
