@@ -86,7 +86,7 @@ let
                 if [ "\$1" = "--uninstall" ]; then
                     shift
                     if [ -z "${uninstallerExecutable}" ]; then
-                        umu-run "$out/libexec/${pname}-installer.exe" \$@|| exit 1
+                        umu-run "${prefix}/${pname}-installer.exe" \$@|| exit 1
                         exit 0
                     elif ! [ -f  "${prefix}/${uninstallerExecutable}" ]; then
                         echo "Uninstaller not found at '${prefix}/${uninstallerExecutable}'. Are you sure the program is installed?"
@@ -99,7 +99,8 @@ let
 
                 if [ "\$1" = "--install" ] || ! [ -f "${prefix}/${executable}" ]; then
                     shift
-                    umu-run "$out/libexec/${pname}-installer.exe" \$@ || exit 1
+                    cp "$out/libexec/${pname}-installer.exe" "${prefix}/${pname}-installer.exe"
+                    umu-run "${prefix}/${pname}-installer.exe" \$@ || exit 1
                     exit 0
                 fi
 
