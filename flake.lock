@@ -41,10 +41,10 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797190320,
-        "narHash": "sha256-wj6j5EulUs6PmU/W9HrjGXQaobipwoFo/QQzoavGLNo=",
+        "lastModified": 1797285640,
+        "narHash": "sha256-l6JOGXFaYHPwEv9wXIsOZxF65uP1z8mniQmapeTb37g=",
         "ref": "master",
-        "rev": "cc5529083e5e222b820123d714d9bce8fffffdc3",
+        "rev": "65bb5b08c770f9fd6a70b9e66e526b8766eb7a43",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
