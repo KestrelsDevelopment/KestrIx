@@ -25,6 +25,7 @@
             protonPkg ? ge-proton11-17,
             executable ? "",
             uninstallerExecutable ? "",
+            installerExecutable ? "${pname}-installer.exe",
         }:
         let
             src = fetchurl {
@@ -83,10 +84,14 @@
                 export PROTONPATH="${protonPkg}"
                 export GAMEID=0
 
+                if ! [ -f "${prefix}/${installerExecutable}" ]; then
+                    install -m644 "$out/libexec/${installerExecutable}" "${prefix}/${installerExecutable}"
+                fi
+
                 if [ "\$1" = "--uninstall" ]; then
                     shift
                     if [ -z "${uninstallerExecutable}" ]; then
-                        umu-run "${prefix}/${pname}-installer.exe" \$@|| exit 1
+                        umu-run "${prefix}/${installerExecutable}" \$@|| exit 1
                         exit 0
                     elif ! [ -f  "${prefix}/${uninstallerExecutable}" ]; then
                         echo "Uninstaller not found at '${prefix}/${uninstallerExecutable}'. Are you sure the program is installed?"
@@ -100,8 +105,7 @@
                 if [ "\$1" = "--install" ] || [ -z "${executable}" ] || ! [ -f "${prefix}/${executable}" ]; then
                     shift
                     mkdir -p "${prefix}"
-                    cp "$out/libexec/${pname}-installer.exe" "${prefix}/${pname}-installer.exe"
-                    umu-run "${prefix}/${pname}-installer.exe" \$@ || exit 1
+                    umu-run "${prefix}/${installerExecutable}" \$@ || exit 1
                     exit 0
                 fi
 
@@ -110,8 +114,8 @@
 
                 chmod +x "$out/bin/${pname}"
 
-                cp ${desktopItem}/share/applications/${pname}.desktop "$out/share/applications/"
-                cp ${src} "$out/libexec/${pname}-installer.exe"
+                install -m644 ${desktopItem}/share/applications/${pname}.desktop "$out/share/applications/"
+                install -m644 ${src} "$out/libexec/${installerExecutable}"
                 install -m644 ${icon} "$out/share/icons/hicolor/256x256/apps/${pname}.png"
             '';
 

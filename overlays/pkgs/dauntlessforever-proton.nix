@@ -12,6 +12,6 @@ myLib.mkProtonWrappedPackage rec {
     iconUrl = "https://raw.githubusercontent.com/addison2k/DauntlessForever/main/build/icon.png";
     iconHash = "sha256-U6u8q2EGIqAhUO0TTwJTx/PNeW2gzkYgnPXDRPDXxhQ=";
     desktopName = "Dauntless Forever";
-    executable = "empty.exe";
+    installerExecutable = "DauntlessForever-${version}-x64.exe";
     protonPkg = ge-proton11-17;
 }

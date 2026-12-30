@@ -12,6 +12,6 @@ myLib.mkProtonWrappedPackage {
     iconUrl = "https://2arenanet2.staticwars.com/img/icons/gw2-logo.97cef240.png";
     iconHash = "sha256-yGdzVykPx6U7Hzslb4tC3F8ZbZIOwIx4Ovo97vKt8bI=";
     desktopName = "Guild Wars 2";
-    executable = "empty.exe";
+    installerExecutable = "gw2.exe";
     protonPkg = ge-proton11-17;
 }
