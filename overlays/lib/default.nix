@@ -23,7 +23,7 @@
             iconUrl,
             iconHash,
             protonPkg ? ge-proton11-17,
-            executable,
+            executable ? "",
             uninstallerExecutable ? "",
         }:
         let
@@ -69,7 +69,6 @@
                 if [ "\$1" = "--purge" ]; then
                     echo "Removing '${prefix}'"
                     if [ -d "${prefix}" ]; then
-                        echo "Removing '${prefix}'"
                         rm -rf "${prefix}" || exit 1
                     fi
                     exit 0
@@ -98,8 +97,9 @@
                     fi
                 fi
 
-                if [ "\$1" = "--install" ] || ! [ -f "${prefix}/${executable}" ]; then
+                if [ "\$1" = "--install" ] || [ -z "${executable}" ] || ! [ -f "${prefix}/${executable}" ]; then
                     shift
+                    mkdir -p "${prefix}"
                     cp "$out/libexec/${pname}-installer.exe" "${prefix}/${pname}-installer.exe"
                     umu-run "${prefix}/${pname}-installer.exe" \$@ || exit 1
                     exit 0
