@@ -7,10 +7,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1798625128,
-        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "ref": "master",
-        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager.git"
@@ -41,10 +41,10 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1798720597,
-        "narHash": "sha256-l0VEhoLxbHQjpC3R/RYItyWI8yqvZXqvk9XXgRZNNSY=",
+        "lastModified": 1798809661,
+        "narHash": "sha256-nzWTfmHWUZ9ijia6nwkLIxAR7JkGwSBnR3llNzIRfgY=",
         "ref": "master",
-        "rev": "54e1091c25299949eb0f41b423740f917d9bb92e",
+        "rev": "14f393d38164f641bed94ecc3584ed4726b82166",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
